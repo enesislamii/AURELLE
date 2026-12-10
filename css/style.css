@@ -1,0 +1,251 @@
+/* AURELLE - ELEGANT DESIGN */
+
+/*GENERAL COLORS */
+
+body {
+    background-color: #f7f5f0;
+    color: #26352e;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+header{
+    background-color: #1d3028;
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: #d5b77c;
+    font-size: 30px;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: #f7f5f0;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d5b77c;
+}
+
+/* Home Hero */
+
+.home-hero {
+    min-height: 540px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background-color: #eeece4;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero-label {
+    color: #a18450;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.hero-content h2 {
+    font-size: 58px;
+    line-height: 1.15;
+    color: #1d3028;
+    margin-bottom: 25px;
+}
+
+.hero-content h2 span {
+    display: block;
+    color: #b39866;
+}
+
+.hero-description {
+    color: #77776f;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.hero-button {
+    display: inline-block;
+    background-color: #1d3028;
+    color: white;
+    padding: 16px 30px;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background-color: #b39886;
+}
+
+/* Hero Visual */
+
+.hero-visual {
+    width: 390px;
+    height: 350px;
+    background-color: #d9d4c5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    positon: relative;
+}
+
+.visual-card {
+    background-color: #1d3028;
+    color: white;
+    width: 260px;
+    padding: 40px 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.visual-number {
+    color: #d5b77c;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.visual-card h3 {
+    font-size: 27px;
+    margin-top: 35px;
+    line-height: 1.4;
+}
+
+.visual-card p {
+    color: #d5b77c;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.small-card {
+    position: absolute;
+    bottom: 15px;
+    right: -15px;
+    background-color: #d5b77c;
+    color: #1d3028;
+    padding: 15px 25px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+/* BENEFITS SECTION */
+
+.benefits {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    padding: 65px 8%;
+    background-color: #f7f5f0;
+}
+
+.benefit {
+    max-width: 250px;
+}
+
+.benefit h3 {
+    color: #b39866;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.benefit h4 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.benefit p {
+    color: #77776f;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* COLLECTION SECTION */
+
+.home-collection {
+    background-color: #e8e4d9;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.home-collection p {
+    color: #a18450;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.home-collection h2 {
+    font-size: 32px;
+    color: #1d3028;
+    margin-bottom: 25px;
+}
+
+.home-collection a {
+    color: #1d3028;
+    text-decoration: none;
+    border-bottom: 1px solid #b39866;
+    padding-bottom: 5px;
+}
+
+/* FOOTER */
+
+footer {
+    background-color: #1d3028;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max width: 750px) {
+
+    header{
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        margin-left: 0;
+    }
+
+    .home-hero {
+        flex-direction: column;
+        padding: 60px 7%;
+    }
+
+    .hero-content h2 {
+        font-size: 42px;
+    }
+
+    .hero-visual {
+        max-width: 100%;
+    }
+
+    .benefits {
+        flex-direction: column;
+        align-items: center;
+    }
+}
