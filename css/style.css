@@ -249,3 +249,107 @@ footer {
         align-items: center;
     }
 }
+
+/* ABOUT PAGE - ELEGANT DESIGN */
+
+.about-hero{
+    background-color: #eeece4;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.about-label{
+    color: #a18450;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.about-hero h2{
+    font-size: 48px;
+    color: #1d3028;
+    margin-bottom: 20px;
+}
+
+.about-hero h2 span{
+    color: #b39866;
+}
+
+.about-intro{
+    max-width: 600px;
+    margin: auto;
+    color: #77776f;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.about-content{
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 70px 7%;
+    flex-wrap: wrap;
+}
+
+.about-box{
+    background-color: white;
+    padding: 35px;
+    max-width: 320px;
+    flex: 1 1 250px;
+    border: 1px solid #e5e0d5;
+}
+
+.about-number{
+    color: #b39866;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.about-box h3{
+    color: #1d3028;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.about-box p:last-child {
+    color: #77776f;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.about-quote{
+    background-color: #1d3028;
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.about-quote h2{
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.about-quote p{
+    color: #d5b77c;
+    margin-bottom: 30px;
+}
+
+.about-quote a{
+    display: inline-block;
+    color: #1d3028;
+    background-color: #d5b77c;
+    text-decoration: none;
+    padding: 14px 25px;
+    transition: 0.3s;
+}
+
+.about-quote a:hover{
+    background-color: white;
+}
+
+
+
+
+
+
