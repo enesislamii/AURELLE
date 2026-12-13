@@ -102,7 +102,7 @@ nav a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    positon: relative;
+    position: relative;
 }
 
 .visual-card {
@@ -213,7 +213,7 @@ footer {
 
 /* RESPONSIVE DESIGN */
 
-@media (max width: 750px) {
+@media (max-width: 750px) {
 
     header{
         flex-direction: column;
@@ -249,6 +249,7 @@ footer {
         align-items: center;
     }
 }
+
 
 /* ABOUT PAGE - ELEGANT DESIGN */
 
