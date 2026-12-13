@@ -158,6 +158,9 @@ nav a:hover {
 .benefits {
     display: flex;
     justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    text-align: center;
     gap: 30px;
     padding: 65px 8%;
     background-color: #f7f5f0;
@@ -169,12 +172,12 @@ nav a:hover {
 
 .benefit h3 {
     color: #b39866;
-    font-size: 18px;
+    font-size: 20px;
     margin-bottom: 12px;
 }
 
 .benefit h4 {
-    font-size: 19px;
+    font-size: 27px;
     margin-bottom: 12px;
 }
 
