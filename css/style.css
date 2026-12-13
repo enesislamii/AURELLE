@@ -11,24 +11,29 @@ body {
 /* HEADER */
 
 header{
+    font-family: Arial, Helvetica, sans-serif;
     background-color: #1d3028;
     padding: 25px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    text-transform: uppercase;
 }
 
 header h1 {
     color: #d5b77c;
-    font-size: 30px;
-    letter-spacing: 3px;
+    font-size: 35px;
+    letter-spacing: 6px;
 }
 
 nav a {
+    font-family:Arial, Helvetica, sans-serif;
     color: #f7f5f0;
     margin-left: 25px;
-    font-size: 14px;
+    font-size: 18px;
     transition: 0.3s;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 nav a:hover {
@@ -52,10 +57,13 @@ nav a:hover {
 }
 
 .hero-label {
-    color: #a18450;
+    color: #1d3028;
+    background-color: #d5b77c;
+    padding: 5px 10px;
+    margin-right: 222px;
     letter-spacing: 4px;
-    font-size: 13px;
-    font-weight: bold;
+    font-size: 18px;
+    font-weight: 800;
     margin-bottom: 25px;
 }
 
@@ -68,7 +76,8 @@ nav a:hover {
 
 .hero-content h2 span {
     display: block;
-    color: #b39866;
+    color: #ffffff;
+    font-weight: bold;
 }
 
 .hero-description {
@@ -90,7 +99,7 @@ nav a:hover {
 }
 
 .hero-button:hover {
-    background-color: #b39886;
+    background-color: #d5b77c;
 }
 
 /* Hero Visual */
@@ -106,10 +115,11 @@ nav a:hover {
 }
 
 .visual-card {
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     background-color: #1d3028;
     color: white;
     width: 260px;
-    padding: 40px 30px;
+    padding: 40px 40px;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
 }
 
@@ -120,15 +130,15 @@ nav a:hover {
 }
 
 .visual-card h3 {
-    font-size: 27px;
-    margin-top: 35px;
+    font-size: 40px;
+    margin-top: 30px;
     line-height: 1.4;
 }
 
 .visual-card p {
     color: #d5b77c;
     margin-top: 20px;
-    font-size: 13px;
+    font-size: 18px;
 }
 
 .small-card {
@@ -140,6 +150,7 @@ nav a:hover {
     padding: 15px 25px;
     letter-spacing: 3px;
     font-weight: bold;
+    font-size: 18px;
 }
 
 /* BENEFITS SECTION */
@@ -349,8 +360,189 @@ footer {
     background-color: white;
 }
 
+/* BACKGROUND IMAGE */
+
+.home-hero {
+    background-image:
+    linear-gradient(rgba(160, 160, 160, 0.6), rgba(160, 160, 160, 0.6)),
+    url('../images/hero-background.jpg');
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
 
 
+/* PRODUCTS PAGE - ELEGANT DESIGN */
 
+.products {
+    padding: 70px 7%;
+}
 
+.products h2 {
+    font-size: 48px;
+    color: #1d3028;
+    margin-bottom: 20px;
+}
 
+.products p {
+    color: #77776f;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+.product-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.product-card {
+    background-color: white;
+    padding: 35px;
+    max-width: 320px;
+    flex: 1 1 250px;
+    border: 1px solid #e5e0d5;
+}
+
+.product-card h3 {
+    color: #1d3028;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.product-card p {
+    color: #77776f;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.product-card button {
+    background-color: #1d3028;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product-card button:hover {
+    background-color: #b39866;
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    padding: 10px;
+    background-color: #f7f5f0;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.product-card img:hover {
+    transform: scale(1.05);
+}
+
+/* LOGIN PAGE */
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f7f5f0;
+}
+
+.login-form {
+    font-family:Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-form h2 {
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 30px;
+    color: #1d3028;
+    margin-bottom: 20px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #e5e0d5;
+    border-radius: 8px;
+}
+
+.login-form button {
+    background-color: #1d3028;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 8px;
+}
+
+.login-form button:hover {
+    background-color: #b39866;
+}
+
+/* REGISTER PAGE */
+
+.register-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f7f5f0;
+}
+
+.register-form {
+    font-family:Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+.register-form h2 {
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 30px;
+    color: #1d3028;
+    margin-bottom: 20px;
+}
+
+.register-form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #e5e0d5;
+    border-radius: 8px;
+}
+
+.register-form button {
+    background-color: #1d3028;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 8px;
+}
+
+.register-form button:hover {
+    background-color: #b39866;
+}

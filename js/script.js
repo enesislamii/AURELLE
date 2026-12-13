@@ -26,6 +26,29 @@ if (registerForm) {
         } else {
             alert("User " + name + " has registered with email " + email + "!");
             registerForm.reset();
+            window.location.href = "index.html";
         }
     });
 }
+
+//LOGIN FUNCTION
+
+let loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        let email = document.getElementById("loginEmail").value;
+        let password = document.getElementById("loginPassword").value;
+
+        if (email == "" || password == "") {
+            alert("Please fill in all the required fields.");
+        } else {
+            alert("User " + email + " has logged in!");
+            loginForm.reset();
+            window.location.href = "index.html";
+        }
+
+    });
+}
+
