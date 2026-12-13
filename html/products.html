@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelle - Products</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Aurelle.</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="products.html" aria-current="page">Products</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="orders.html">My Orders</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="products-section">
+            <h2>Our Products</h2>
+            <p>Discover our collection of modern accessories and technology.</p>
+
+            <div class="products-container">
+                <article class="product-card">
+                    <img src="../images/smartwatch.jpg" alt="Smart Watch">
+                    <div class="product-info">
+                        <h3>Smart Watch</h3>
+                        <p class="price">€30.00</p>
+                        <button type="button" onclick="buyProduct('Smart Watch')">Buy Now</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="../images/headphones.jpg" alt="Headphones">
+                    <div class="product-info">
+                        <h3>Headphones</h3>
+                        <p class="price">€25.00</p>
+                        <button type="button" onclick="buyProduct('Headphones')">Buy Now</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="../images/keyboard.jpg" alt="Keyboard">
+                    <div class="product-info">
+                        <h3>Keyboard</h3>
+                        <p class="price">€30.00</p>
+                        <button type="button" onclick="buyProduct('Keyboard')">Buy Now</button>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="../images/mouse.jpg" alt="Mouse">
+                    <div class="product-info">
+                        <h3>Mouse</h3>
+                        <p class="price">€15.00</p>
+                        <button type="button" onclick="buyProduct('Mouse')">Buy Now</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Aurelle. All rights reserved.</p>
+    </footer>
+</body>
+</html>

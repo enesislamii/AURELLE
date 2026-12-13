@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelle - My Orders</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Aurelle.</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="orders.html" aria-current="page">My Orders</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="orders-section">
+            <div class="orders-heading">
+                <p class="section-label">YOUR ACCOUNT</p>
+                <h2>Previous Orders</h2>
+                <p>Welcome to your Aurelle order history.</p>
+            </div>
+
+            <div class="order-card">
+                <div class="order-top">
+                    <div>
+                        <h3>Order #AUR-1024</h3>
+                        <p>Placed on November 12, 2026</p>
+                    </div>
+                    <span class="order-status delivered">Delivered</span>
+                </div>
+
+                <div class="order-product">
+                    <img src="../images/smartwatch.jpg" alt="Smart Watch">
+                    <div>
+                        <h4>Smart Watch</h4>
+                        <p>Quantity: 1</p>
+                        <p>€30.00</p>
+                    </div>
+                </div>
+
+                <div class="order-bottom">
+                    <span>Total: <strong>€30.00</strong></span>
+                </div>
+            </div>
+
+            <div class="order-card">
+                <div class="order-top">
+                    <div>
+                        <h3>Order #AUR-1018</h3>
+                        <p>Placed on October 28, 2026</p>
+                    </div>
+                    <span class="order-status delivered">Delivered</span>
+                </div>
+
+                <div class="order-product">
+                    <img src="../images/headphones.jpg" alt="Headphones">
+                    <div>
+                        <h4>Headphones</h4>
+                        <p>Quantity: 1</p>
+                        <p>€25.00</p>
+                    </div>
+                </div>
+
+                <div class="order-bottom">
+                    <span>Total: <strong>€25.00</strong></span>
+                </div>
+            </div>
+
+            <div class="order-card">
+                <div class="order-top">
+                    <div>
+                        <h3>Order #AUR-1009</h3>
+                        <p>Placed on October 10, 2026</p>
+                    </div>
+                    <span class="order-status processing">Processing</span>
+                </div>
+
+                <div class="order-product">
+                    <img src="../images/keyboard.jpg" alt="Keyboard">
+                    <div>
+                        <h4>Keyboard</h4>
+                        <p>Quantity: 1</p>
+                        <p>€30.00</p>
+                    </div>
+                </div>
+
+                <div class="order-bottom">
+                    <span>Total: <strong>€30.00</strong></span>
+                </div>
+            </div>
+
+            <div class="orders-footer">
+                <a href="products.html" class="btn">Continue Shopping</a>
+                <button type="button" id="logoutButton" class="logout-button">Logout</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Aurelle. All rights reserved.</p>
+    </footer>
+</body>
+</html>
