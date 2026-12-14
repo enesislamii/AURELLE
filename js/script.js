@@ -3,8 +3,279 @@ function welcomeMessage() {
     alert("Welcome to Aurelle Online Store!");
 }
 
-function buyProduct(productName) {
-    alert("Thank you for choosing " + productName + "!");
+const aurelleProducts = {
+    "smartwatch": {
+        name: "Smart Watch",
+        price: 30,
+        image: "../images/smartwatch.jpg",
+        description: "A modern smartwatch for everyday use."
+    },
+    "headphones": {
+        name: "Headphones",
+        price: 25,
+        image: "../images/headphones.jpg",
+        description: "Comfortable headphones for music and everyday use."
+    },
+    "keyboard": {
+        name: "Keyboard",
+        price: 30,
+        image: "../images/keyboard.jpg",
+        description: "A mechanical keyboard for your desk setup."
+    },
+    "mouse": {
+        name: "Mouse",
+        price: 15,
+        image: "../images/mouse.jpg",
+        description: "A wireless mouse for work and everyday use."
+    },
+    "full-setup": {
+        name: "Complete Aurelle Setup",
+        price: 85,
+        image: "../images/fullset.jpeg",
+        description: "An exclusive bundle containing a desktop computer, premium monitor, wireless mouse and mechanical keyboard."
+    }
+};
+
+function getCart() {
+    try {
+        const cart = JSON.parse(localStorage.getItem("aurelleCart")) || {};
+
+        Object.keys(cart).forEach(function(id) {
+            if (
+                !aurelleProducts[id] ||
+                !Number.isInteger(cart[id]) ||
+                cart[id] < 1
+            ) {
+                delete cart[id];
+            }
+        });
+
+        return cart;
+    } catch {
+        return {};
+    }
+}
+
+function saveCart(cart) {
+    localStorage.setItem("aurelleCart", JSON.stringify(cart));
+}
+
+function addToCart(productId) {
+    if (!aurelleProducts[productId]) {
+        return;
+    }
+
+    const cart = getCart();
+    cart[productId] = (cart[productId] || 0) + 1;
+
+    saveCart(cart);
+    renderAurelleCart();
+}
+
+function changeCartQuantity(productId, amount) {
+    const cart = getCart();
+
+    if (!cart[productId]) {
+        return;
+    }
+
+    cart[productId] += amount;
+
+    if (cart[productId] <= 0) {
+        delete cart[productId];
+    }
+
+    saveCart(cart);
+    renderAurelleCart();
+}
+
+function removeFromCart(productId) {
+    const cart = getCart();
+
+    delete cart[productId];
+
+    saveCart(cart);
+    renderAurelleCart();
+}
+
+function renderAurelleCart() {
+    const cartItems = document.getElementById("cartItems");
+    const cartPreviewItems = document.getElementById("cartPreviewItems");
+    const cartCount = document.getElementById("cartCount");
+    const cartCountNav = document.getElementById("cartCountNav");
+    const cartTotal = document.getElementById("cartTotal");
+    const cartPreviewTotal = document.getElementById("cartPreviewTotal");
+
+    const cart = getCart();
+
+    let total = 0;
+    let itemCount = 0;
+
+    Object.keys(cart).forEach(function(id) {
+        total += aurelleProducts[id].price * cart[id];
+        itemCount += cart[id];
+    });
+
+    if (cartCount) {
+        cartCount.textContent = itemCount;
+    }
+
+    if (cartCountNav) {
+        cartCountNav.textContent = itemCount;
+    }
+
+    if (cartTotal) {
+        cartTotal.textContent = "€" + total.toFixed(2);
+    }
+
+    if (cartPreviewTotal) {
+        cartPreviewTotal.textContent = "€" + total.toFixed(2);
+    }
+
+    function createCartItem(id, compact) {
+        const product = aurelleProducts[id];
+        const quantity = cart[id];
+
+        const item = document.createElement("article");
+        item.className = compact ? "cart-preview-item" : "cart-item";
+
+        const image = document.createElement("img");
+        image.src = product.image;
+        image.alt = product.name;
+
+        const information = document.createElement("div");
+        information.className = compact ? "cart-preview-info" : "cart-item-info";
+
+        const name = document.createElement("h3");
+        name.textContent = product.name;
+
+        const subtotal = document.createElement("strong");
+        subtotal.textContent = "€" + (product.price * quantity).toFixed(2);
+
+        const quantityText = document.createElement("span");
+        quantityText.textContent = "Quantity: " + quantity;
+
+        information.append(name, subtotal, quantityText);
+
+        const controls = document.createElement("div");
+        controls.className = "cart-controls";
+
+        const decrease = document.createElement("button");
+        decrease.type = "button";
+        decrease.textContent = "−";
+        decrease.setAttribute("aria-label", "Decrease quantity");
+        decrease.addEventListener("click", function() {
+            changeCartQuantity(id, -1);
+        });
+
+        const quantityDisplay = document.createElement("span");
+        quantityDisplay.textContent = quantity;
+
+        const increase = document.createElement("button");
+        increase.type = "button";
+        increase.textContent = "+";
+        increase.setAttribute("aria-label", "Increase quantity");
+        increase.addEventListener("click", function() {
+            changeCartQuantity(id, 1);
+        });
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove-cart-item";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", function() {
+            removeFromCart(id);
+        });
+
+        controls.append(decrease, quantityDisplay, increase, remove);
+        item.append(image, information, controls);
+
+        return item;
+    }
+
+    if (cartItems) {
+        cartItems.innerHTML = "";
+
+        if (itemCount === 0) {
+            cartItems.innerHTML = '<p class="empty-cart">Your shopping cart is currently empty.</p>';
+        } else {
+            Object.keys(cart).forEach(function(id) {
+                cartItems.appendChild(createCartItem(id, false));
+            });
+        }
+    }
+
+    if (cartPreviewItems) {
+        cartPreviewItems.innerHTML = "";
+
+        if (itemCount === 0) {
+            cartPreviewItems.innerHTML = '<p class="empty-cart">Your cart is empty.</p>';
+        } else {
+            Object.keys(cart).forEach(function(id) {
+                cartPreviewItems.appendChild(createCartItem(id, true));
+            });
+        }
+    }
+}
+
+function showProduct(productId) {
+    const product = aurelleProducts[productId];
+    const modal = document.getElementById("productModal");
+
+    if (!product || !modal) {
+        return;
+    }
+
+    document.getElementById("modalImage").src = product.image;
+    document.getElementById("modalImage").alt = product.name;
+    document.getElementById("modalTitle").textContent = product.name;
+    document.getElementById("modalDescription").textContent = product.description;
+    document.getElementById("modalPrice").textContent = "€" + product.price.toFixed(2);
+
+    const addButton = document.getElementById("modalAddButton");
+
+    addButton.onclick = function() {
+        addToCart(productId);
+        closeProduct();
+    };
+
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+}
+
+function closeProduct() {
+    const modal = document.getElementById("productModal");
+
+    if (modal) {
+        modal.classList.remove("show");
+        modal.setAttribute("aria-hidden", "true");
+    }
+}
+
+function checkoutCart() {
+    const cart = getCart();
+
+    if (Object.keys(cart).length === 0) {
+        alert("Your shopping cart is empty.");
+        return;
+    }
+
+    let total = 0;
+
+    Object.keys(cart).forEach(function(id) {
+        total += aurelleProducts[id].price * cart[id];
+    });
+
+    alert("Thank you for shopping with Aurelle! Your demo order total is €" + total.toFixed(2) + ". No payment has been processed.");
+
+    localStorage.setItem("aurelleLastDemoOrder", JSON.stringify({
+        items: cart,
+        total: total,
+        date: new Date().toISOString()
+    }));
+
+    saveCart({});
+    renderAurelleCart();
 }
 
 const demoEmail = "ee2@gmail.com";
@@ -24,6 +295,7 @@ function saveUsers(users) {
 
 function ensureDemoAccount() {
     const users = getUsers();
+
     const demoUser = users.find(function(user) {
         return user.email === demoEmail;
     });
@@ -241,3 +513,21 @@ if (logoutButton) {
         window.location.href = "login.html";
     });
 }
+
+renderAurelleCart();
+
+const productModal = document.getElementById("productModal");
+
+if (productModal) {
+    productModal.addEventListener("click", function(event) {
+        if (event.target === productModal) {
+            closeProduct();
+        }
+    });
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeProduct();
+    }
+});

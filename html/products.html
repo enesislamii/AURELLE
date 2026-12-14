@@ -12,7 +12,6 @@
 <body>
     <header>
         <h1>Aurelle.</h1>
-
         <nav aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="products.html" aria-current="page">Products</a>
@@ -20,53 +19,146 @@
             <a href="login.html">Login</a>
             <a href="register.html">Register</a>
             <a href="orders.html">My Orders</a>
+            <a href="#shopping-cart">Cart (<span id="cartCountNav">0</span>)</a>
         </nav>
     </header>
 
-    <main>
-        <section class="products-section">
-            <h2>Our Products</h2>
-            <p>Discover our collection of modern accessories and technology.</p>
+    <aside class="cart-sidebar" aria-label="Shopping cart">
+        <div class="cart-sidebar-heading">
+            <h2>Your Cart</h2>
+            <span id="cartCount">0</span>
+        </div>
 
-            <div class="products-container">
-                <article class="product-card">
+        <div id="cartPreviewItems">
+            <p class="empty-cart">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-preview-footer">
+            <div class="cart-total-row">
+                <span>Total</span>
+                <strong id="cartPreviewTotal">€0.00</strong>
+            </div>
+            <button type="button" class="cart-view-button" onclick="document.getElementById('shopping-cart').scrollIntoView({behavior:'smooth'})">View Full Cart</button>
+            <button type="button" class="cart-checkout-button" onclick="checkoutCart()">Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <main class="products-page">
+        <section class="products-intro">
+            <p class="section-label">THE AURELLE COLLECTION</p>
+            <h2>Technology, beautifully selected.</h2>
+            <p>Discover modern accessories designed to make your everyday setup better.</p>
+        </section>
+
+        <section class="setup-section">
+            <div class="setup-content">
+                <p class="section-label">EXCLUSIVE OFFER</p>
+                <h2>The Complete Aurelle Setup</h2>
+                <p>Everything you need for your perfect desk setup, combined in one exclusive package.</p>
+                <ul>
+                    <li>Desktop computer</li>
+                    <li>Premium monitor</li>
+                    <li>Wireless mouse</li>
+                    <li>Mechanical keyboard</li>
+                </ul>
+                <div class="setup-price">
+                    <span class="old-price">€100.00</span>
+                    <span class="new-price">€85.00</span>
+                </div>
+                <p class="setup-saving">Save €15.00 with the exclusive bundle.</p>
+                <button type="button" class="store-button" onclick="addToCart('full-setup')">Add Full Setup to Cart</button>
+            </div>
+
+            <div class="setup-image">
+                <img src="../images/fullset.jpeg" alt="Complete Aurelle desktop computer setup">
+            </div>
+        </section>
+
+        <section class="products-section">
+            <div class="products-heading">
+                <p class="section-label">SHOP INDIVIDUALLY</p>
+                <h2>Our Products</h2>
+                <p>Choose your favourite accessories separately.</p>
+            </div>
+
+            <div class="products-container store-grid">
+                <article class="product-card store-card">
                     <img src="../images/smartwatch.jpg" alt="Smart Watch">
                     <div class="product-info">
                         <h3>Smart Watch</h3>
                         <p class="price">€30.00</p>
-                        <button type="button" onclick="buyProduct('Smart Watch')">Buy Now</button>
+                        <button type="button" onclick="addToCart('smartwatch')">Add to Cart</button>
+                        <button type="button" class="details-button" onclick="showProduct('smartwatch')">View Details</button>
                     </div>
                 </article>
 
-                <article class="product-card">
+                <article class="product-card store-card">
                     <img src="../images/headphones.jpg" alt="Headphones">
                     <div class="product-info">
                         <h3>Headphones</h3>
                         <p class="price">€25.00</p>
-                        <button type="button" onclick="buyProduct('Headphones')">Buy Now</button>
+                        <button type="button" onclick="addToCart('headphones')">Add to Cart</button>
+                        <button type="button" class="details-button" onclick="showProduct('headphones')">View Details</button>
                     </div>
                 </article>
 
-                <article class="product-card">
+                <article class="product-card store-card">
                     <img src="../images/keyboard.jpg" alt="Keyboard">
                     <div class="product-info">
                         <h3>Keyboard</h3>
                         <p class="price">€30.00</p>
-                        <button type="button" onclick="buyProduct('Keyboard')">Buy Now</button>
+                        <button type="button" onclick="addToCart('keyboard')">Add to Cart</button>
+                        <button type="button" class="details-button" onclick="showProduct('keyboard')">View Details</button>
                     </div>
                 </article>
 
-                <article class="product-card">
+                <article class="product-card store-card">
                     <img src="../images/mouse.jpg" alt="Mouse">
                     <div class="product-info">
                         <h3>Mouse</h3>
                         <p class="price">€15.00</p>
-                        <button type="button" onclick="buyProduct('Mouse')">Buy Now</button>
+                        <button type="button" onclick="addToCart('mouse')">Add to Cart</button>
+                        <button type="button" class="details-button" onclick="showProduct('mouse')">View Details</button>
                     </div>
                 </article>
             </div>
         </section>
+
+        <section class="shopping-cart-section" id="shopping-cart">
+            <div class="products-heading">
+                <p class="section-label">YOUR SELECTION</p>
+                <h2>Shopping Cart</h2>
+                <p>Review your selected Aurelle products.</p>
+            </div>
+
+            <div id="cartItems" class="cart-items">
+                <p class="empty-cart">Your shopping cart is currently empty.</p>
+            </div>
+
+            <div class="cart-summary">
+                <div class="cart-total-row">
+                    <span>Total</span>
+                    <strong id="cartTotal">€0.00</strong>
+                </div>
+                <button type="button" class="checkout-button" onclick="checkoutCart()">Proceed to Checkout</button>
+                <p class="checkout-note">Demo checkout only. No real payment will be processed.</p>
+            </div>
+        </section>
     </main>
+
+    <div class="product-modal" id="productModal" aria-hidden="true">
+        <div class="product-modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" class="modal-close" onclick="closeProduct()" aria-label="Close product details">&times;</button>
+            <img id="modalImage" src="" alt="">
+            <div class="modal-information">
+                <p class="section-label">AURELLE PRODUCT</p>
+                <h2 id="modalTitle"></h2>
+                <p id="modalDescription"></p>
+                <p id="modalPrice" class="price"></p>
+                <button type="button" id="modalAddButton" class="store-button">Add to Cart</button>
+            </div>
+        </div>
+    </div>
 
     <footer>
         <p>&copy; 2026 Aurelle. All rights reserved.</p>
