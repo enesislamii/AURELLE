@@ -1,4 +1,3 @@
-
 function welcomeMessage() {
     alert("Welcome to Aurelle Online Store!");
 }
@@ -252,6 +251,8 @@ function closeProduct() {
     }
 }
 
+let currentDiscountCode = "";
+
 function checkoutCart() {
     const cart = getCart();
 
@@ -266,16 +267,99 @@ function checkoutCart() {
         total += aurelleProducts[id].price * cart[id];
     });
 
-    alert("Thank you for shopping with Aurelle! Your demo order total is €" + total.toFixed(2) + ". No payment has been processed.");
+    const discount = total * 0.10;
+    const finalTotal = total - discount;
 
-    localStorage.setItem("aurelleLastDemoOrder", JSON.stringify({
+    currentDiscountCode = "AURELLE" + Math.floor(1000 + Math.random() * 9000);
+
+    const couponElement = document.getElementById("discountCouponCode");
+    const subtotalElement = document.getElementById("discountSubtotal");
+    const savingsElement = document.getElementById("discountSavings");
+    const finalTotalElement = document.getElementById("discountFinalTotal");
+    const modal = document.getElementById("checkoutDiscountModal");
+
+    if (!modal) {
+        alert("The discount popup could not be found.");
+        return;
+    }
+
+    couponElement.textContent = currentDiscountCode;
+    subtotalElement.textContent = "€" + total.toFixed(2);
+    savingsElement.textContent = "-€" + discount.toFixed(2);
+    finalTotalElement.textContent = "€" + finalTotal.toFixed(2);
+
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+}
+
+function closeDiscountPopup() {
+    const modal = document.getElementById("checkoutDiscountModal");
+
+    if (!modal) {
+        return;
+    }
+
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+}
+
+function applyCheckoutDiscount() {
+    finishDemoCheckout(true);
+}
+
+function continueWithoutDiscount() {
+    finishDemoCheckout(false);
+}
+
+function finishDemoCheckout(discountApplied) {
+    const cart = getCart();
+
+    if (Object.keys(cart).length === 0) {
+        closeDiscountPopup();
+        alert("Your shopping cart is empty.");
+        return;
+    }
+
+    let subtotal = 0;
+
+    Object.keys(cart).forEach(function(id) {
+        subtotal += aurelleProducts[id].price * cart[id];
+    });
+
+    const discount = discountApplied ? subtotal * 0.10 : 0;
+    const total = subtotal - discount;
+
+    const order = {
         items: cart,
+        subtotal: subtotal,
+        discount: discount,
+        discountCode: discountApplied ? currentDiscountCode : null,
         total: total,
         date: new Date().toISOString()
-    }));
+    };
+
+    localStorage.setItem("aurelleLastDemoOrder", JSON.stringify(order));
+
+    closeDiscountPopup();
 
     saveCart({});
     renderAurelleCart();
+
+    if (discountApplied) {
+        alert(
+            "Your 10% discount has been applied!\n\n" +
+            "Original total: €" + subtotal.toFixed(2) +
+            "\nDiscount: -€" + discount.toFixed(2) +
+            "\nFinal total: €" + total.toFixed(2) +
+            "\n\nThank you for shopping with Aurelle!"
+        );
+    } else {
+        alert(
+            "Thank you for shopping with Aurelle!\n\n" +
+            "Your total is €" + total.toFixed(2) +
+            "\n\nNo discount was applied. This is a demo order."
+        );
+    }
 }
 
 const demoEmail = "ee2@gmail.com";
@@ -526,8 +610,32 @@ if (productModal) {
     });
 }
 
+const discountModal = document.getElementById("checkoutDiscountModal");
+
+if (discountModal) {
+    discountModal.addEventListener("click", function(event) {
+        if (event.target === discountModal) {
+            closeDiscountPopup();
+        }
+    });
+}
+
 document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") {
         closeProduct();
+        closeDiscountPopup();
     }
 });
+
+function toggleCartSidebar() {
+    const cart = document.querySelector(".cart-sidebar");
+    const reopenButton = document.querySelector(".cart-reopen");
+
+    if (!cart || !reopenButton) {
+        return;
+    }
+
+    const isClosed = cart.classList.toggle("cart-hidden");
+
+    reopenButton.classList.toggle("visible", isClosed);
+}

@@ -27,6 +27,7 @@
         <div class="cart-sidebar-heading">
             <h2>Your Cart</h2>
             <span id="cartCount">0</span>
+            <button type="button" class="cart-close" onclick="toggleCartSidebar()" aria-label="Close cart">&times;</button>
         </div>
 
         <div id="cartPreviewItems">
@@ -42,6 +43,10 @@
             <button type="button" class="cart-checkout-button" onclick="checkoutCart()">Proceed to Checkout</button>
         </div>
     </aside>
+
+    <button type="button" class="cart-reopen" onclick="toggleCartSidebar()">
+        View Cart
+    </button>
 
     <main class="products-page">
         <section class="products-intro">
@@ -157,6 +162,46 @@
                 <p id="modalPrice" class="price"></p>
                 <button type="button" id="modalAddButton" class="store-button">Add to Cart</button>
             </div>
+        </div>
+    </div>
+
+    <div class="checkout-discount-modal" id="checkoutDiscountModal" aria-hidden="true">
+        <div class="checkout-discount-content" role="dialog" aria-modal="true" aria-labelledby="discountTitle">
+            <button type="button" class="discount-close" onclick="closeDiscountPopup()" aria-label="Close discount popup">&times;</button>
+
+            <div class="discount-icon">🎁</div>
+
+            <p class="section-label">AURELLE SPECIAL OFFER</p>
+
+            <h2 id="discountTitle">Surprise! You've unlocked 10% OFF!</h2>
+
+            <p>Enjoy a special discount on your Aurelle order.</p>
+
+            <div class="discount-code-box">
+                <span>Your exclusive coupon code</span>
+                <strong id="discountCouponCode">AURELLE0000</strong>
+            </div>
+
+            <div class="discount-calculation">
+                <div>
+                    <span>Original total</span>
+                    <strong id="discountSubtotal">€0.00</strong>
+                </div>
+
+                <div>
+                    <span>Your savings</span>
+                    <strong id="discountSavings">€0.00</strong>
+                </div>
+
+                <div class="discount-final">
+                    <span>New total</span>
+                    <strong id="discountFinalTotal">€0.00</strong>
+                </div>
+            </div>
+
+            <button type="button" class="apply-discount-button" onclick="applyCheckoutDiscount()">Apply Discount</button>
+
+            <button type="button" class="skip-discount-button" onclick="continueWithoutDiscount()">Continue Without Discount</button>
         </div>
     </div>
 
