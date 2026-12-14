@@ -1,31 +1,32 @@
+
 function welcomeMessage() {
     alert("Welcome to Aurelle Online Store!");
 }
 
 const aurelleProducts = {
-    "smartwatch": {
+    smartwatch: {
         name: "Smart Watch",
         price: 30,
         image: "../images/smartwatch.jpg",
-        description: "A modern smartwatch for everyday use."
+        description: "Everyday use."
     },
-    "headphones": {
+    headphones: {
         name: "Headphones",
         price: 25,
         image: "../images/headphones.jpg",
-        description: "Comfortable headphones for music and everyday use."
+        description: "Comfortable headphones."
     },
-    "keyboard": {
+    keyboard: {
         name: "Keyboard",
         price: 30,
         image: "../images/keyboard.jpg",
-        description: "A mechanical keyboard for your desk setup."
+        description: "Mechanical keyboard."
     },
-    "mouse": {
+    mouse: {
         name: "Mouse",
         price: 15,
         image: "../images/mouse.jpg",
-        description: "A wireless mouse for work and everyday use."
+        description: "Wireless mouse."
     },
     "full-setup": {
         name: "Complete Aurelle Setup",
@@ -39,15 +40,11 @@ function getCart() {
     try {
         const cart = JSON.parse(localStorage.getItem("aurelleCart")) || {};
 
-        Object.keys(cart).forEach(function(id) {
-            if (
-                !aurelleProducts[id] ||
-                !Number.isInteger(cart[id]) ||
-                cart[id] < 1
-            ) {
+        for (const id in cart) {
+            if (!aurelleProducts[id] || !Number.isInteger(cart[id]) || cart[id] < 1) {
                 delete cart[id];
             }
-        });
+        }
 
         return cart;
     } catch {
@@ -59,77 +56,62 @@ function saveCart(cart) {
     localStorage.setItem("aurelleCart", JSON.stringify(cart));
 }
 
-function addToCart(productId) {
-    if (!aurelleProducts[productId]) {
-        return;
-    }
+function addToCart(id) {
+    if (!aurelleProducts[id]) return;
 
     const cart = getCart();
-    cart[productId] = (cart[productId] || 0) + 1;
+    cart[id] = (cart[id] || 0) + 1;
 
     saveCart(cart);
     renderAurelleCart();
 }
 
-function changeCartQuantity(productId, amount) {
+function changeCartQuantity(id, amount) {
     const cart = getCart();
 
-    if (!cart[productId]) {
-        return;
-    }
+    if (!cart[id]) return;
 
-    cart[productId] += amount;
+    cart[id] += amount;
 
-    if (cart[productId] <= 0) {
-        delete cart[productId];
+    if (cart[id] <= 0) {
+        delete cart[id];
     }
 
     saveCart(cart);
     renderAurelleCart();
 }
 
-function removeFromCart(productId) {
+function removeFromCart(id) {
     const cart = getCart();
 
-    delete cart[productId];
+    delete cart[id];
 
     saveCart(cart);
     renderAurelleCart();
 }
 
 function renderAurelleCart() {
+    const cart = getCart();
+
     const cartItems = document.getElementById("cartItems");
-    const cartPreviewItems = document.getElementById("cartPreviewItems");
+    const previewItems = document.getElementById("cartPreviewItems");
+
+    const itemCount = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
+
+    const total = Object.keys(cart).reduce((sum, id) => {
+        return sum + aurelleProducts[id].price * cart[id];
+    }, 0);
+
     const cartCount = document.getElementById("cartCount");
     const cartCountNav = document.getElementById("cartCountNav");
     const cartTotal = document.getElementById("cartTotal");
-    const cartPreviewTotal = document.getElementById("cartPreviewTotal");
+    const previewTotal = document.getElementById("cartPreviewTotal");
 
-    const cart = getCart();
+    if (cartCount) cartCount.textContent = itemCount;
+    if (cartCountNav) cartCountNav.textContent = itemCount;
 
-    let total = 0;
-    let itemCount = 0;
-
-    Object.keys(cart).forEach(function(id) {
-        total += aurelleProducts[id].price * cart[id];
-        itemCount += cart[id];
-    });
-
-    if (cartCount) {
-        cartCount.textContent = itemCount;
-    }
-
-    if (cartCountNav) {
-        cartCountNav.textContent = itemCount;
-    }
-
-    if (cartTotal) {
-        cartTotal.textContent = "€" + total.toFixed(2);
-    }
-
-    if (cartPreviewTotal) {
-        cartPreviewTotal.textContent = "€" + total.toFixed(2);
-    }
+    if (cartTotal) cartTotal.textContent = "€" + total.toFixed(2);
+    if (previewTotal) previewTotal.textContent = "€" + total.toFixed(2);
 
     function createCartItem(id, compact) {
         const product = aurelleProducts[id];
@@ -142,19 +124,19 @@ function renderAurelleCart() {
         image.src = product.image;
         image.alt = product.name;
 
-        const information = document.createElement("div");
-        information.className = compact ? "cart-preview-info" : "cart-item-info";
+        const info = document.createElement("div");
+        info.className = compact ? "cart-preview-info" : "cart-item-info";
 
         const name = document.createElement("h3");
         name.textContent = product.name;
 
-        const subtotal = document.createElement("strong");
-        subtotal.textContent = "€" + (product.price * quantity).toFixed(2);
+        const price = document.createElement("strong");
+        price.textContent = "€" + (product.price * quantity).toFixed(2);
 
         const quantityText = document.createElement("span");
         quantityText.textContent = "Quantity: " + quantity;
 
-        information.append(name, subtotal, quantityText);
+        info.append(name, price, quantityText);
 
         const controls = document.createElement("div");
         controls.className = "cart-controls";
@@ -163,9 +145,7 @@ function renderAurelleCart() {
         decrease.type = "button";
         decrease.textContent = "−";
         decrease.setAttribute("aria-label", "Decrease quantity");
-        decrease.addEventListener("click", function() {
-            changeCartQuantity(id, -1);
-        });
+        decrease.addEventListener("click", () => changeCartQuantity(id, -1));
 
         const quantityDisplay = document.createElement("span");
         quantityDisplay.textContent = quantity;
@@ -174,20 +154,16 @@ function renderAurelleCart() {
         increase.type = "button";
         increase.textContent = "+";
         increase.setAttribute("aria-label", "Increase quantity");
-        increase.addEventListener("click", function() {
-            changeCartQuantity(id, 1);
-        });
+        increase.addEventListener("click", () => changeCartQuantity(id, 1));
 
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "remove-cart-item";
         remove.textContent = "Remove";
-        remove.addEventListener("click", function() {
-            removeFromCart(id);
-        });
+        remove.addEventListener("click", () => removeFromCart(id));
 
         controls.append(decrease, quantityDisplay, increase, remove);
-        item.append(image, information, controls);
+        item.append(image, info, controls);
 
         return item;
     }
@@ -198,32 +174,30 @@ function renderAurelleCart() {
         if (itemCount === 0) {
             cartItems.innerHTML = '<p class="empty-cart">Your shopping cart is currently empty.</p>';
         } else {
-            Object.keys(cart).forEach(function(id) {
+            Object.keys(cart).forEach(id => {
                 cartItems.appendChild(createCartItem(id, false));
             });
         }
     }
 
-    if (cartPreviewItems) {
-        cartPreviewItems.innerHTML = "";
+    if (previewItems) {
+        previewItems.innerHTML = "";
 
         if (itemCount === 0) {
-            cartPreviewItems.innerHTML = '<p class="empty-cart">Your cart is empty.</p>';
+            previewItems.innerHTML = '<p class="empty-cart">Your cart is empty.</p>';
         } else {
-            Object.keys(cart).forEach(function(id) {
-                cartPreviewItems.appendChild(createCartItem(id, true));
+            Object.keys(cart).forEach(id => {
+                previewItems.appendChild(createCartItem(id, true));
             });
         }
     }
 }
 
-function showProduct(productId) {
-    const product = aurelleProducts[productId];
+function showProduct(id) {
+    const product = aurelleProducts[id];
     const modal = document.getElementById("productModal");
 
-    if (!product || !modal) {
-        return;
-    }
+    if (!product || !modal) return;
 
     document.getElementById("modalImage").src = product.image;
     document.getElementById("modalImage").alt = product.name;
@@ -231,10 +205,8 @@ function showProduct(productId) {
     document.getElementById("modalDescription").textContent = product.description;
     document.getElementById("modalPrice").textContent = "€" + product.price.toFixed(2);
 
-    const addButton = document.getElementById("modalAddButton");
-
-    addButton.onclick = function() {
-        addToCart(productId);
+    document.getElementById("modalAddButton").onclick = function() {
+        addToCart(id);
         closeProduct();
     };
 
@@ -245,10 +217,10 @@ function showProduct(productId) {
 function closeProduct() {
     const modal = document.getElementById("productModal");
 
-    if (modal) {
-        modal.classList.remove("show");
-        modal.setAttribute("aria-hidden", "true");
-    }
+    if (!modal) return;
+
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
 }
 
 let currentDiscountCode = "";
@@ -263,7 +235,7 @@ function checkoutCart() {
 
     let total = 0;
 
-    Object.keys(cart).forEach(function(id) {
+    Object.keys(cart).forEach(id => {
         total += aurelleProducts[id].price * cart[id];
     });
 
@@ -272,10 +244,6 @@ function checkoutCart() {
 
     currentDiscountCode = "AURELLE" + Math.floor(1000 + Math.random() * 9000);
 
-    const couponElement = document.getElementById("discountCouponCode");
-    const subtotalElement = document.getElementById("discountSubtotal");
-    const savingsElement = document.getElementById("discountSavings");
-    const finalTotalElement = document.getElementById("discountFinalTotal");
     const modal = document.getElementById("checkoutDiscountModal");
 
     if (!modal) {
@@ -283,10 +251,10 @@ function checkoutCart() {
         return;
     }
 
-    couponElement.textContent = currentDiscountCode;
-    subtotalElement.textContent = "€" + total.toFixed(2);
-    savingsElement.textContent = "-€" + discount.toFixed(2);
-    finalTotalElement.textContent = "€" + finalTotal.toFixed(2);
+    document.getElementById("discountCouponCode").textContent = currentDiscountCode;
+    document.getElementById("discountSubtotal").textContent = "€" + total.toFixed(2);
+    document.getElementById("discountSavings").textContent = "-€" + discount.toFixed(2);
+    document.getElementById("discountFinalTotal").textContent = "€" + finalTotal.toFixed(2);
 
     modal.classList.add("show");
     modal.setAttribute("aria-hidden", "false");
@@ -295,9 +263,7 @@ function checkoutCart() {
 function closeDiscountPopup() {
     const modal = document.getElementById("checkoutDiscountModal");
 
-    if (!modal) {
-        return;
-    }
+    if (!modal) return;
 
     modal.classList.remove("show");
     modal.setAttribute("aria-hidden", "true");
@@ -322,7 +288,7 @@ function finishDemoCheckout(discountApplied) {
 
     let subtotal = 0;
 
-    Object.keys(cart).forEach(function(id) {
+    Object.keys(cart).forEach(id => {
         subtotal += aurelleProducts[id].price * cart[id];
     });
 
@@ -380,9 +346,7 @@ function saveUsers(users) {
 function ensureDemoAccount() {
     const users = getUsers();
 
-    const demoUser = users.find(function(user) {
-        return user.email === demoEmail;
-    });
+    const demoUser = users.find(user => user.email === demoEmail);
 
     if (demoUser) {
         demoUser.name = "Demo Customer";
@@ -429,11 +393,7 @@ if (registerForm) {
 
         const users = getUsers();
 
-        const existingUser = users.find(function(user) {
-            return user.email === email;
-        });
-
-        if (existingUser) {
+        if (users.some(user => user.email === email)) {
             alert("An account with this email already exists.");
             return;
         }
@@ -449,7 +409,6 @@ if (registerForm) {
         alert("Welcome to Aurelle, " + name + "! Your account has been created.");
 
         registerForm.reset();
-
         window.location.href = "login.html";
     });
 }
@@ -465,7 +424,7 @@ if (loginForm) {
 
         const users = getUsers();
 
-        const user = users.find(function(account) {
+        const user = users.find(account => {
             return account.email === email && account.password === password;
         });
 
@@ -491,16 +450,12 @@ if (loginForm) {
     });
 }
 
-const passwordButtons = document.querySelectorAll(".toggle-password");
-
-passwordButtons.forEach(function(button) {
+document.querySelectorAll(".toggle-password").forEach(button => {
     button.addEventListener("click", function() {
         const inputId = button.getAttribute("data-target");
         const passwordInput = document.getElementById(inputId);
 
-        if (!passwordInput) {
-            return;
-        }
+        if (!passwordInput) return;
 
         const isHidden = passwordInput.type === "password";
 
@@ -518,25 +473,23 @@ const previousButton = document.querySelector(".slider-button.previous");
 let currentSlide = 0;
 
 function showSlide(index) {
-    if (slides.length === 0) {
-        return;
-    }
+    if (slides.length === 0) return;
 
     currentSlide = (index + slides.length) % slides.length;
 
-    slides.forEach(function(slide, i) {
-        const isActive = i === currentSlide;
+    slides.forEach((slide, i) => {
+        const active = i === currentSlide;
 
-        slide.classList.toggle("active", isActive);
-        slide.setAttribute("aria-hidden", String(!isActive));
+        slide.classList.toggle("active", active);
+        slide.setAttribute("aria-hidden", String(!active));
     });
 
-    dots.forEach(function(dot, i) {
-        const isActive = i === currentSlide;
+    dots.forEach((dot, i) => {
+        const active = i === currentSlide;
 
-        dot.classList.toggle("active", isActive);
+        dot.classList.toggle("active", active);
 
-        if (isActive) {
+        if (active) {
             dot.setAttribute("aria-current", "true");
         } else {
             dot.removeAttribute("aria-current");
@@ -549,26 +502,24 @@ if (slides.length > 0) {
 }
 
 if (nextButton) {
-    nextButton.addEventListener("click", function() {
+    nextButton.addEventListener("click", () => {
         showSlide(currentSlide + 1);
     });
 }
 
 if (previousButton) {
-    previousButton.addEventListener("click", function() {
+    previousButton.addEventListener("click", () => {
         showSlide(currentSlide - 1);
     });
 }
 
-dots.forEach(function(dot, index) {
-    dot.addEventListener("click", function() {
-        showSlide(index);
-    });
+dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => showSlide(index));
 });
 
 const currentPage = window.location.pathname.split("/").pop() || "index.html";
 
-document.querySelectorAll("nav a").forEach(function(link) {
+document.querySelectorAll("nav a").forEach(link => {
     if (link.getAttribute("href") === currentPage) {
         link.classList.add("active");
         link.setAttribute("aria-current", "page");
@@ -631,9 +582,7 @@ function toggleCartSidebar() {
     const cart = document.querySelector(".cart-sidebar");
     const reopenButton = document.querySelector(".cart-reopen");
 
-    if (!cart || !reopenButton) {
-        return;
-    }
+    if (!cart || !reopenButton) return;
 
     const isClosed = cart.classList.toggle("cart-hidden");
 
